@@ -96,6 +96,42 @@ memories/
 
 ---
 
+## Memory Sharing and Cognitive Independence
+
+Shared memory between lobsters is not unconditionally good. Before designing the permission model, the team should internalize this tradeoff:
+
+**Shared memory aids:** Collaborative building, avoiding redundant work, context continuity across handoffs, incremental refinement of existing decisions.
+
+**Independent memory aids:** Adversarial review, fresh-eyes critique, catching blind spots the original author missed, questioning decisions without prior attachment to them.
+
+This was demonstrated concretely in the Paul/Nelson lobster-backup review session (2026-03-10). Nelson, starting with only the written spec and no session context, surfaced genuine gaps: a crypto format break, an idempotency foot-gun, an underspecified archive structure. Paul, who had written the spec, had anchored on those framings and missed them. The ignorance was productive.
+
+If Nelson had had access to Paul's session memory — the "why we decided X" context — he might have accepted those framings rather than questioning them.
+
+### The Design Implication
+
+Memory sharing should be a **deliberate configuration**, not a default. The right configuration depends on the task:
+
+| Task type | Memory config |
+|---|---|
+| Collaborative building on existing work | High sharing — shared context accelerates |
+| Adversarial review / spec critique | Low/no sharing — independence produces better critique |
+| Handoff from one agent to another | Targeted sharing — share decisions, not just conclusions |
+| Parallel work on separate domains | Isolated — prevent premature convergence |
+
+### For the Lobster-Memory Permission Model
+
+The "what do I share with whom" question is load-bearing, not a footnote. The permission model must support:
+
+1. **Selective sharing by category** — share decisions and lessons, withhold session reasoning if the recipient needs independence
+2. **Task-aware sharing** — the same pair of lobsters might want different memory configurations for different tasks
+3. **Read vs. write separation** — a reviewing lobster might read decisions but not be allowed to update the shared trail (preventing contamination of the record before review is complete)
+4. **Temporal isolation** — share memories up to a cutoff point (e.g. "here's context through the spec design session, but not the draft itself")
+
+The naive implementation — "all lobsters share the same memory pool" — optimizes for collaboration and eliminates the adversarial review use case. That's the wrong default.
+
+---
+
 ## Integration with OpenClaw
 
 The memory store should be usable via:
